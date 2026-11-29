@@ -187,6 +187,20 @@ review: () => `
   </div>
 </div>
 </div>
+<div class="card">
+  <h3>How TruthLoop checked this ad <span class="pill amber" style="font-weight:400">simulated in this prototype</span></h3>
+  <p class="small muted" style="margin-top:-4px">AI only where it's really needed (watching a video, reading messy tickets, writing a fix). Plain rules where a number or a spec gives a clear answer, so the result is easy to check.</p>
+  <table class="small">
+    <tr><th style="width:28px">#</th><th>Step</th><th>What it does here</th><th>Done by</th></tr>
+    <tr><td>1</td><td><b>Read the ad</b></td><td>Pulls out the claims and what's shown on screen: no size claim in the caption, petite creator, wide shot, laptop around 13 inch, laptop + lunch box + bottle + jacket packed</td><td><span class="pill blue">AI</span></td></tr>
+    <tr><td>2</td><td><b>Collect the facts</b></td><td>Product sheet (Commuter 28L, fits up to 15.6 inch), orders with code RIYA15, returns sheet with QC grade, Freshdesk tickets for those orders</td><td><span class="pill grey">Data lookup</span></td></tr>
+    <tr><td>3</td><td><b>Compare promise vs product</b></td><td>Laptop shown is smaller than the laptop the bag is sold for, so the bag will look roomier than it is. Text claims are checked against the spec the same way</td><td><span class="pill grey">Rule</span></td></tr>
+    <tr><td>4</td><td><b>Read the complaints</b></td><td>Sorts free text tickets into reasons (too small, laptop doesn't fit, colour different, ordered two) and finds the ones that mention the video</td><td><span class="pill blue">AI</span></td></tr>
+    <tr><td>5</td><td><b>Suggest a fix</b></td><td>Writes the corrected copy and shot list, keeping the hook</td><td><span class="pill blue">AI</span> <span class="pill green">Person approves</span></td></tr>
+    <tr><td>6</td><td><b>Recommend a decision</b></td><td>Uses ROAS after returns against Breltz's own lines (scale above 3x, kill below 1.8x)</td><td><span class="pill grey">Rule</span> <span class="pill green">Person approves</span></td></tr>
+  </table>
+  <p class="note">Medium confidence on step 1 because size from video is a judgement, so a person confirms it before anything changes. How we'd check it's right: compare TruthLoop's flags with what the product team says, and with the return reasons that come in later.</p>
+</div>
 <div class="next"><button class="btn" data-go="home">Back</button><button class="btn primary" data-go="fix">Fix this creative</button></div>`,
 
 fix: () => {
@@ -313,6 +327,19 @@ decide: () => `
     <label class="row" style="cursor:pointer"><input type="checkbox" id="refunds" ${S.refunds?'checked':''}> <span>${S.refunds?'<b>On</b>, refunds will be sent daily':'Off today'}</span></label>
   </div>
 </div>
+</div>
+<div class="card">
+  <h3>Why "revise" and not scale or pause</h3>
+  <table class="small">
+    <tr><th>Signal</th><th>Riya's video</th><th>What it tells us</th></tr>
+    <tr><td>Meta ROAS (order day)</td><td><b>5.0x</b></td><td>Above the 3x scale line, so today it would get more budget</td></tr>
+    <tr><td>Returned after delivery</td><td><b style="color:var(--red)">34%</b> (site 21.5%)</td><td>A third of those sales come back</td></tr>
+    <tr><td>ROAS after returns</td><td><b>2.9x</b></td><td>Below 3x, so don't scale. Above 1.8x, so don't kill</td></tr>
+    <tr><td>Main return reason</td><td>Smaller than in the video</td><td>The cause is in the creative, so it can be fixed in the creative</td></tr>
+    <tr><td>Returned bags unused</td><td>81% grade A</td><td>The product is fine, the expectation is wrong</td></tr>
+    <tr><td>Hook and comments</td><td>Best in the account</td><td>Worth keeping, which is why we revise instead of pause</td></tr>
+  </table>
+  <p class="note">If the fixed version still comes back above 25% returns after the test, the next step would be to pause it.</p>
 </div>
 <div class="next"><button class="btn" data-go="learn">Back</button><button class="btn primary" data-go="listings">Same check on listings</button></div>`,
 
