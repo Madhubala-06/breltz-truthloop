@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TruthLoop for Breltz Bags - prototype</title>
+<title>TruthLoop for Breltz Bags, prototype</title>
 <style>
 :root{
   --bg:#f5f6f8; --card:#fff; --line:#e3e6ea; --text:#1c2128; --muted:#636c76;
@@ -85,21 +85,21 @@ textarea,input[type=text]{width:100%;font:inherit;border:1px solid var(--line);b
 <body>
 <div class="top">
   <div class="logo">Truth<span>Loop</span></div>
-  <div class="client">Breltz Bags · Growth team</div>
-  <div class="tag">Prototype · sample data based on the discovery call</div>
+  <div class="client">Breltz Bags, Growth team</div>
+  <div class="tag">Prototype, sample data based on the discovery call</div>
 </div>
 <div class="wrap">
 <nav>
   <div class="h">One creative, start to finish</div>
   <button data-go="home"><span class="n">1</span><span>Promise check<small>Everything we're telling customers</small></span></button>
-  <button data-go="review"><span class="n">2</span><span>Review a creative<small>Riya · Commuter 28L video</small></span></button>
+  <button data-go="review"><span class="n">2</span><span>Review a creative<small>Riya, Commuter 28L video</small></span></button>
   <button data-go="fix"><span class="n">3</span><span>Fix it<small>Keep the hook, fix the promise</small></span></button>
   <button data-go="learn"><span class="n">4</span><span>Learn from returns<small>ROAS vs money kept</small></span></button>
   <button data-go="decide"><span class="n">5</span><span>Decide<small>Scale, revise or pause</small></span></button>
   <div class="h" style="margin-top:10px">Same loop, other promises</div>
   <button data-go="listings"><span class="n">6</span><span>Listings check<small>Website, Amazon, Myntra</small></span></button>
   <button data-go="returnflow"><span class="n">7</span><span>Return request<small>What the customer sees</small></span></button>
-  <div class="loop"><b>The loop:</b> check the promise before it goes live → learn what happened after delivery → feed it into the next decision.</div>
+  <div class="loop"><b>The loop:</b> check the promise before it goes live, learn what happened after delivery, then use that for the next decision.</div>
 </nav>
 <main id="app"></main>
 </div>
@@ -114,7 +114,7 @@ home: () => `
 <p class="lead">Every ad and listing makes a promise about the bag. TruthLoop checks each one against the real product specs before it goes live, and later against what customers said when they sent the bag back.</p>
 <div class="grid g4">
   <div class="card stat"><div class="l">Website returns after delivery</div><div class="v">21.5%</div><div class="s muted">Goal: under 12% in 2 quarters</div></div>
-  <div class="card stat"><div class="l">RTO (COD parcel refused or not reachable)</div><div class="v">~6%</div><div class="s muted">of website orders. Tracked separately: different cause, different fix</div></div>
+  <div class="card stat"><div class="l">RTO (COD parcel refused or not reachable)</div><div class="v">~6%</div><div class="s muted">of website orders. We track it separately because the cause and the fix are different</div></div>
   <div class="card stat"><div class="l">Returns with a clear reason</div><div class="v">44%</div><div class="s muted">Rest is "Didn't like the product"</div></div>
   <div class="card stat"><div class="l">Promises that need a look</div><div class="v" style="color:var(--red)">4</div><div class="s muted">of 14 checked this week</div></div>
 </div>
@@ -122,15 +122,15 @@ home: () => `
   <h3>Needs a look</h3>
   <table>
     <tr><th>Promise</th><th>Where</th><th>What's wrong</th><th>Returns linked</th><th>Status</th></tr>
-    <tr class="click" data-go="review"><td><b>"What's in my bag" by Riya</b><div class="small muted">Commuter 28L Black · UGC video · Meta</div></td><td>Meta ads (top spender)</td><td>Bag looks much roomier than it is (small laptop, wide shot)</td><td>34% returned · mostly size</td><td><span class="pill red">Review now</span></td></tr>
-    <tr><td><b>"Fits up to 16-inch laptops"</b><div class="small muted">Commuter 28L · agency carousel</div></td><td>Meta ads</td><td>Spec says 15.6-inch. Text changed by agency in March</td><td>31% returned · laptop fit</td><td><span class="pill red">Claim mismatch</span></td></tr>
+    <tr class="click" data-go="review"><td><b>"What's in my bag" by Riya</b><div class="small muted">Commuter 28L Black, UGC video, Meta</div></td><td>Meta ads (top spender)</td><td>Bag looks much roomier than it is (small laptop, wide shot)</td><td>34% returned, mostly size</td><td><span class="pill red">Review now</span></td></tr>
+    <tr><td><b>"Fits up to 16-inch laptops"</b><div class="small muted">Commuter 28L, agency carousel</div></td><td>Meta ads</td><td>Spec says 15.6-inch. Text changed by agency in March</td><td>31% returned, laptop fit</td><td><span class="pill red">Claim mismatch</span></td></tr>
     <tr class="click" data-go="listings"><td><b>Commuter listing</b><div class="small muted">Title "30 L", old photos with zip-in sleeve</div></td><td>Myntra</td><td>Shows the old Commuter 30, not the 28L people receive</td><td>31% returned</td><td><span class="pill red">Out of date</span></td></tr>
-    <tr><td><b>Dusty Rose sunset reel by Ananya</b><div class="small muted">Partnership ad · warm filter</div></td><td>Meta ads</td><td>Colour looks pink-gold, real bag is browner</td><td>33% returned · colour</td><td><span class="pill amber">Colour risk</span></td></tr>
+    <tr><td><b>Dusty Rose sunset reel by Ananya</b><div class="small muted">Partnership ad, warm filter</div></td><td>Meta ads</td><td>Colour looks pink-gold, real bag is browner</td><td>33% returned, colour</td><td><span class="pill amber">Colour risk</span></td></tr>
     <tr><td><b>Studio catalogue ads</b><div class="small muted">All colours, colour-accurate photos</div></td><td>Meta ads</td><td>Nothing found</td><td>15% returned</td><td><span class="pill green">OK</span></td></tr>
     <tr><td><b>Commuter listing</b><div class="small muted">2,400 reviews, size picture</div></td><td>Amazon</td><td>Nothing found</td><td>13.5% returned</td><td><span class="pill green">OK</span></td></tr>
   </table>
 </div>
-<div class="next"><span class="muted small">Start with the biggest one: Riya's video gets the most budget.</span><button class="btn primary" data-go="review">Review Riya's video →</button></div>`,
+<div class="next"><span class="muted small">Start with the biggest one: Riya's video gets the most budget.</span><button class="btn primary" data-go="review">Review Riya's video</button></div>`,
 
 review: () => `
 <h1>Review: "What's in my bag" by Riya</h1>
@@ -138,7 +138,7 @@ review: () => `
 <div class="grid g3">
 <div>
   <div class="finding">
-    <div class="t"><span class="pill red">Size looks bigger than real</span><span class="conf">Confidence: medium · needs a person to confirm</span></div>
+    <div class="t"><span class="pill red">Size looks bigger than real</span><span class="conf">Confidence: medium, needs a person to confirm</span></div>
     <p>Riya is petite and the phone is held wide, close to the bag. The laptop she packs looks like a 13-inch MacBook Air. The Commuter 28L is built for 15.6-inch laptops, which take much more room.</p>
     <div class="ev"><b>Why we think so:</b> laptop width in frame vs bag width; creator height from her profile; Sneha on the call: <q>It was a small laptop I think, like a 13-inch Air.</q></div>
   </div>
@@ -147,7 +147,7 @@ review: () => `
     <p>Laptop + lunch box + water bottle + jacket in one go. With a 15.6-inch laptop, the jacket probably won't fit. Product team should confirm.</p>
   </div>
   <div class="finding">
-    <div class="t"><span class="pill red">Customers say it directly</span><span class="conf">Confidence: high · from support tickets</span></div>
+    <div class="t"><span class="pill red">Customers say it directly</span><span class="conf">Confidence: high, from support tickets</span></div>
     <p>23 Freshdesk tickets in the last 60 days mention the video for Commuter orders with code <span class="kbd">RIYA15</span>.</p>
     <div class="ev"><q>I saw the girl put her laptop and lunch box and everything, mine doesn't fit like that.</q><br><q>It looked bigger in the video.</q></div>
   </div>
@@ -170,8 +170,8 @@ review: () => `
         <rect x="126" y="222" width="52" height="40" rx="5" fill="#c9ccd1" stroke="#9aa0a6"/>
         <text x="152" y="246" font-size="9" text-anchor="middle" fill="#555">13" laptop</text>
         <rect x="10" y="20" width="140" height="22" rx="11" fill="rgba(0,0,0,.45)"/>
-        <text x="22" y="35" font-size="11" fill="#fff">what's in my bag ✦ office</text>
-        <text x="12" y="388" font-size="10" fill="#fff">@riya · Paid partnership with breltz</text>
+        <text x="22" y="35" font-size="11" fill="#fff">what's in my bag for office</text>
+        <text x="12" y="388" font-size="10" fill="#fff">@riya, Paid partnership with breltz</text>
       </svg>
     </div>
     <p class="small muted" style="margin:10px 0 0">Mock frame of the creative</p>
@@ -187,7 +187,7 @@ review: () => `
   </div>
 </div>
 </div>
-<div class="next"><button class="btn" data-go="home">← Back</button><button class="btn primary" data-go="fix">Fix this creative →</button></div>`,
+<div class="next"><button class="btn" data-go="home">Back</button><button class="btn primary" data-go="fix">Fix this creative</button></div>`,
 
 fix: () => {
   const items = [
@@ -229,13 +229,13 @@ Hook, music and Riya's voice stay the same. Product spec: Commuter 28L, fits up 
   <div class="card small muted">The fixed version doesn't replace the original right away. In step 5 we test it against the original on <b>money kept</b>, not just orders.</div>
 </div>
 </div>
-<div class="next"><button class="btn" data-go="review">← Back</button><button class="btn primary" data-go="learn">See what returns tell us →</button></div>`;},
+<div class="next"><button class="btn" data-go="review">Back</button><button class="btn primary" data-go="learn">See what returns tell us</button></div>`;},
 
 learn: () => {
   const rows = [
-    ['Riya · "What\'s in my bag"','Commuter 28L',5.0,34,'Smaller than in the video',2.9],
-    ['Agency carousel · "Fits up to 16-inch"','Commuter 28L',4.4,31,'Laptop doesn\'t fit',2.7],
-    ['Ananya · Dusty Rose sunset reel','Commuter 28L',3.6,33,'Colour looks different',2.1],
+    ['Riya, "What\'s in my bag"','Commuter 28L',5.0,34,'Smaller than in the video',2.9],
+    ['Agency carousel, "Fits up to 16-inch"','Commuter 28L',4.4,31,'Laptop doesn\'t fit',2.7],
+    ['Ananya, Dusty Rose sunset reel','Commuter 28L',3.6,33,'Colour looks different',2.1],
     ['Studio catalogue ads','All',2.9,15,'Mixed / other',2.3],
     ['Voyager 40L launch video','Voyager 40L',2.4,24,'Smaller than expected',1.7],
   ];
@@ -253,14 +253,14 @@ ${rows.map(r=>`<tr><td><b>${r[0]}</b></td><td class="small">${r[1]}</td>
 <td class="small">${r[4]}</td>
 <td><span class="bar" style="width:${r[5]/max*90}px;background:var(--blue)"></span> <b>${r[5].toFixed(1)}x</b></td></tr>`).join('')}
 </table>
-<p class="note">ROAS after returns = (order value of bags kept − reverse pickup ₹140-180 − loss on bags sold as seconds) ÷ ad spend. Sample numbers for the prototype.</p>
+<p class="note">ROAS after returns = order value of the bags kept, minus reverse pickup (₹140 to 180 each) and the loss on bags sold as seconds, divided by ad spend. Sample numbers for the prototype.</p>
 </div>
 <div class="grid g2">
 <div class="card">
   <h3>How an order is linked to an ad</h3>
   <table class="small">
     <tr><td><b>Creator code</b> (RIYA15, ANANYA15)</td><td>Exact match for influencer ads</td></tr>
-    <tr><td><b>UTM tag</b> in Shopify</td><td>~40% of orders today</td></tr>
+    <tr><td><b>UTM tag</b> in Shopify</td><td>about 40% of orders today</td></tr>
     <tr><td><b>Order ID</b> in Farhan's returns sheet</td><td>Joins the order to the return and its QC grade</td></tr>
     <tr><td><b>Freshdesk tickets + call notes</b></td><td>Matched by order ID or phone, sorted into clear reasons</td></tr>
     <tr><td><b>Post-purchase survey</b></td><td>Fills gaps (60% answer)</td></tr>
@@ -277,7 +277,7 @@ ${rows.map(r=>`<tr><td><b>${r[0]}</b></td><td class="small">${r[1]}</td>
   <p class="note">The last row is the "order two, return one" habit since returns became free. Worth testing free exchange instead of free return.</p>
 </div>
 </div>
-<div class="next"><button class="btn" data-go="fix">← Back</button><button class="btn primary" data-go="decide">What should we do? →</button></div>`;},
+<div class="next"><button class="btn" data-go="fix">Back</button><button class="btn primary" data-go="decide">What should we do?</button></div>`;},
 
 decide: () => `
 <h1>Decide</h1>
@@ -294,15 +294,15 @@ decide: () => `
     <li>If the fixed version wins, move the budget to it and apply the same fixes to the 16-inch carousel.</li>
   </ol>
   <div class="row">
-    ${S.decided ? '<span class="pill green" style="font-size:13px;padding:6px 12px">✓ Test scheduled · approved by Sneha · results on 14 Dec</span>' : '<button class="btn primary" id="approve">Approve test</button><button class="btn" id="editRec">Edit plan</button><button class="btn" id="dismiss">Dismiss</button>'}
+    ${S.decided ? '<span class="pill green" style="font-size:13px;padding:6px 12px">✓ Test scheduled, approved by Sneha, results on 14 Dec</span>' : '<button class="btn primary" id="approve">Approve test</button><button class="btn" id="editRec">Edit plan</button><button class="btn" id="dismiss">Dismiss</button>'}
   </div>
 </div>
 <div>
   <div class="card">
     <h3>What we expect (rough)</h3>
     <table class="small">
-      <tr><td>Return rate on this ad</td><td>34% → ~22%</td></tr>
-      <tr><td>ROAS after returns</td><td>2.9x → ~3.5x</td></tr>
+      <tr><td>Return rate on this ad</td><td>34% to about 22%</td></tr>
+      <tr><td>ROAS after returns</td><td>2.9x to about 3.5x</td></tr>
       <tr><td>Orders</td><td>may dip a little</td></tr>
     </table>
     <p class="note">Low-confidence estimate. The test tells us the real number.</p>
@@ -310,11 +310,11 @@ decide: () => `
   <div class="card">
     <h3>Also tell Meta about returns</h3>
     <p class="small muted" style="margin-top:-4px">Send refund events back to Meta so its own algorithm stops favouring ads that bring returns.</p>
-    <label class="row" style="cursor:pointer"><input type="checkbox" id="refunds" ${S.refunds?'checked':''}> <span>${S.refunds?'<b>On</b> · refunds will be sent daily':'Off today'}</span></label>
+    <label class="row" style="cursor:pointer"><input type="checkbox" id="refunds" ${S.refunds?'checked':''}> <span>${S.refunds?'<b>On</b>, refunds will be sent daily':'Off today'}</span></label>
   </div>
 </div>
 </div>
-<div class="next"><button class="btn" data-go="learn">← Back</button><button class="btn primary" data-go="listings">Same check on listings →</button></div>`,
+<div class="next"><button class="btn" data-go="learn">Back</button><button class="btn primary" data-go="listings">Same check on listings</button></div>`,
 
 listings: () => `
 <h1>Listings check</h1>
@@ -335,7 +335,7 @@ Style: Breltz Commuter laptop backpack
 Please replace all images with the attached Commuter 28L set (built-in padded laptop compartment, no zip-in sleeve) and change the title capacity from 30 L to 28 L. Laptop fit: up to 15.6 inches.</div>
 </div>
 <div class="card small muted">Pooja found the Myntra problem by chance while checking a complaint. TruthLoop checks every listing weekly against the product sheet, so this gets caught the day it goes wrong.</div>
-<div class="next"><button class="btn" data-go="decide">← Back</button><button class="btn primary" data-go="returnflow">The customer side →</button></div>`,
+<div class="next"><button class="btn" data-go="decide">Back</button><button class="btn primary" data-go="returnflow">The customer side</button></div>`,
 
 returnflow: () => {
   const reasons = [
@@ -353,7 +353,7 @@ returnflow: () => {
 <p class="lead">Today's dropdown gets "Didn't like the product" more than half the time, which tells nobody anything. This version asks the real question, tries to save the return when it's a misunderstanding (Pooja's laptop compartment example), and sends the answer back to TruthLoop with the order ID.</p>
 <div class="grid g2">
 <div class="card" style="max-width:420px">
-  <div class="small muted">Order #BR-48213 · Commuter 28L Sage Green</div>
+  <div class="small muted">Order #BR-48213, Commuter 28L Sage Green</div>
   <h3 style="margin:6px 0 12px">Why are you returning it?</h3>
   ${reasons.map(r=>`<button class="reason ${S.reason===r[0]?'on':''}" data-reason="${r[0]}">${r[1]}</button>${S.reason===r[0]&&help[r[0]]?help[r[0]]:''}`).join('')}
 </div>
@@ -362,7 +362,7 @@ returnflow: () => {
     <h3>What TruthLoop receives</h3>
     <table class="small">
       <tr><td>Order</td><td>#BR-48213</td></tr>
-      <tr><td>Bought through</td><td>Code RIYA15 · Meta</td></tr>
+      <tr><td>Bought through</td><td>Code RIYA15, Meta</td></tr>
       <tr><td>Reason</td><td>${S.reason ? reasons.find(r=>r[0]===S.reason)[1] : '<span class="muted">waiting for answer</span>'}</td></tr>
       <tr><td>Saved?</td><td>${S.reason==='fit'?'Offered compartment tip + free exchange':S.reason==='colour'?'Offered colour swap':'-'}</td></tr>
     </table>
@@ -371,7 +371,7 @@ returnflow: () => {
   <div class="card">
     <h3>Back to the start</h3>
     <p class="small muted" style="margin-top:-4px">Reasons flow into the next promise check, so the next ad is checked against what customers actually complained about.</p>
-    <button class="btn primary" data-go="home">↻ Back to Promise check</button>
+    <button class="btn primary" data-go="home">Back to Promise check</button>
   </div>
 </div>
 </div>
