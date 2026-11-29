@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TruthLoop for Breltz Bags - prototype</title>
+<style>
+:root{
+  --bg:#f5f6f8; --card:#fff; --line:#e3e6ea; --text:#1c2128; --muted:#636c76;
+  --blue:#2457d6; --blue-soft:#eaf0ff; --red:#c4321c; --red-soft:#fdeceA; --amber:#a86400; --amber-soft:#fff4e0;
+  --green:#1d7a46; --green-soft:#e6f5ec; --grey-soft:#eef0f3;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Segoe UI",Inter,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.45}
+a{color:var(--blue)}
+.top{height:54px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 20px;gap:12px;position:sticky;top:0;z-index:5}
+.logo{font-weight:700;font-size:16px;letter-spacing:-.2px}
+.logo span{color:var(--blue)}
+.client{color:var(--muted);font-size:13px;border-left:1px solid var(--line);padding-left:12px}
+.tag{margin-left:auto;font-size:12px;background:var(--amber-soft);color:var(--amber);padding:4px 10px;border-radius:20px}
+.wrap{display:flex;min-height:calc(100vh - 54px)}
+nav{width:250px;background:#fff;border-right:1px solid var(--line);padding:16px 10px;flex-shrink:0}
+nav .h{font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);padding:6px 10px}
+nav button{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;border:0;background:none;padding:9px 10px;border-radius:8px;cursor:pointer;font:inherit;color:var(--text)}
+nav button:hover{background:var(--grey-soft)}
+nav button.on{background:var(--blue-soft);color:var(--blue);font-weight:600}
+nav .n{width:22px;height:22px;border-radius:50%;background:var(--grey-soft);color:var(--muted);font-size:12px;display:grid;place-items:center;flex-shrink:0}
+nav button.on .n{background:var(--blue);color:#fff}
+nav small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+nav .loop{margin:14px 10px 0;padding:10px;border:1px dashed var(--line);border-radius:8px;font-size:12px;color:var(--muted)}
+main{flex:1;padding:24px 28px 60px;max-width:1120px}
+h1{font-size:22px;margin:0 0 4px;letter-spacing:-.3px}
+.lead{color:var(--muted);margin:0 0 18px;max-width:760px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:16px}
+.card h3{margin:0 0 10px;font-size:15px}
+.grid{display:grid;gap:16px}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g2{grid-template-columns:1fr 1fr}
+.g3{grid-template-columns:1.25fr 1fr}
+.stat .v{font-size:24px;font-weight:700;letter-spacing:-.5px}
+.stat .l{color:var(--muted);font-size:12.5px}
+.stat .s{font-size:12px;margin-top:4px}
+table{width:100%;border-collapse:collapse}
+th{font-size:12px;color:var(--muted);font-weight:600;text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+tr.click{cursor:pointer}
+tr.click:hover td{background:#fafbfc}
+.pill{display:inline-block;font-size:12px;padding:2px 9px;border-radius:20px;white-space:nowrap;font-weight:500}
+.red{background:var(--red-soft);color:var(--red)} .amber{background:var(--amber-soft);color:var(--amber)} .green{background:var(--green-soft);color:var(--green)} .grey{background:var(--grey-soft);color:var(--muted)} .blue{background:var(--blue-soft);color:var(--blue)}
+.muted{color:var(--muted)} .small{font-size:12.5px}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 14px;font:inherit;font-weight:500;cursor:pointer;color:var(--text)}
+.btn:hover{background:var(--grey-soft)}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.primary:hover{background:#1d47b3}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.next{margin-top:8px;display:flex;justify-content:space-between;align-items:center}
+.finding{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px}
+.finding .t{font-weight:600;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.finding p{margin:6px 0 0}
+.ev{background:#f8f9fb;border-left:3px solid var(--line);padding:6px 10px;margin-top:8px;font-size:13px;border-radius:0 6px 6px 0}
+.ev q{font-style:italic}
+.conf{font-size:12px;color:var(--muted)}
+.phone{width:240px;height:420px;border-radius:28px;border:8px solid #1c2128;background:#000;position:relative;overflow:hidden;margin:0 auto}
+.check{display:flex;gap:10px;align-items:flex-start;padding:10px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;cursor:pointer;background:#fff}
+.check input{margin-top:3px;width:16px;height:16px}
+.check.done{border-color:#b9dcc6;background:#f6fbf8}
+.meter{height:8px;border-radius:5px;background:var(--grey-soft);overflow:hidden;margin:6px 0}
+.meter i{display:block;height:100%;border-radius:5px;transition:width .4s,background .4s}
+.bar{height:10px;border-radius:5px;display:inline-block;vertical-align:middle}
+.flip{background:var(--blue-soft);border:1px solid #c9d7fb;border-radius:10px;padding:10px 14px;margin-bottom:14px}
+.note{font-size:12px;color:var(--muted);margin-top:6px}
+textarea,input[type=text]{width:100%;font:inherit;border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.msg{background:#e7f6e9;border-radius:10px;padding:10px 12px;font-size:13px;white-space:pre-wrap;border:1px solid #cfe9d4}
+.reason{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 12px;margin-bottom:8px;font:inherit;cursor:pointer}
+.reason.on{border-color:var(--blue);background:var(--blue-soft)}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#1c2128;color:#fff;padding:10px 16px;border-radius:8px;font-size:13px;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.show{opacity:1}
+.hide{display:none}
+.kbd{font-family:ui-monospace,Menlo,monospace;font-size:12px;background:var(--grey-soft);padding:1px 6px;border-radius:4px}
+.footer{margin-top:26px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+@media (max-width:900px){nav{display:none}.g4{grid-template-columns:1fr 1fr}.g2,.g3{grid-template-columns:1fr}main{padding:16px}}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="logo">Truth<span>Loop</span></div>
+  <div class="client">Breltz Bags · Growth team</div>
+  <div class="tag">Prototype · sample data based on the discovery call</div>
+</div>
+<div class="wrap">
+<nav>
+  <div class="h">One creative, start to finish</div>
+  <button data-go="home"><span class="n">1</span><span>Promise check<small>Everything we're telling customers</small></span></button>
+  <button data-go="review"><span class="n">2</span><span>Review a creative<small>Riya · Commuter 28L video</small></span></button>
+  <button data-go="fix"><span class="n">3</span><span>Fix it<small>Keep the hook, fix the promise</small></span></button>
+  <button data-go="learn"><span class="n">4</span><span>Learn from returns<small>ROAS vs money kept</small></span></button>
+  <button data-go="decide"><span class="n">5</span><span>Decide<small>Scale, revise or pause</small></span></button>
+  <div class="h" style="margin-top:10px">Same loop, other promises</div>
+  <button data-go="listings"><span class="n">6</span><span>Listings check<small>Website, Amazon, Myntra</small></span></button>
+  <button data-go="returnflow"><span class="n">7</span><span>Return request<small>What the customer sees</small></span></button>
+  <div class="loop"><b>The loop:</b> check the promise before it goes live → learn what happened after delivery → feed it into the next decision.</div>
+</nav>
+<main id="app"></main>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const S = { fixes: {}, decided: false, refunds: false, reason: null, ticket: false, agency: false };
+
+const screens = {
+home: () => `
+<h1>Promise check</h1>
+<p class="lead">Every ad and listing makes a promise about the bag. TruthLoop checks each one against the real product specs before it goes live, and later against what customers said when they sent the bag back.</p>
+<div class="grid g4">
+  <div class="card stat"><div class="l">Website returns after delivery</div><div class="v">21.5%</div><div class="s muted">Goal: under 12% in 2 quarters</div></div>
+  <div class="card stat"><div class="l">RTO (COD parcel refused or not reachable)</div><div class="v">~6%</div><div class="s muted">of website orders. Tracked separately: different cause, different fix</div></div>
+  <div class="card stat"><div class="l">Returns with a clear reason</div><div class="v">44%</div><div class="s muted">Rest is "Didn't like the product"</div></div>
+  <div class="card stat"><div class="l">Promises that need a look</div><div class="v" style="color:var(--red)">4</div><div class="s muted">of 14 checked this week</div></div>
+</div>
+<div class="card">
+  <h3>Needs a look</h3>
+  <table>
+    <tr><th>Promise</th><th>Where</th><th>What's wrong</th><th>Returns linked</th><th>Status</th></tr>
+    <tr class="click" data-go="review"><td><b>"What's in my bag" by Riya</b><div class="small muted">Commuter 28L Black · UGC video · Meta</div></td><td>Meta ads (top spender)</td><td>Bag looks much roomier than it is (small laptop, wide shot)</td><td>34% returned · mostly size</td><td><span class="pill red">Review now</span></td></tr>
+    <tr><td><b>"Fits up to 16-inch laptops"</b><div class="small muted">Commuter 28L · agency carousel</div></td><td>Meta ads</td><td>Spec says 15.6-inch. Text changed by agency in March</td><td>31% returned · laptop fit</td><td><span class="pill red">Claim mismatch</span></td></tr>
+    <tr class="click" data-go="listings"><td><b>Commuter listing</b><div class="small muted">Title "30 L", old photos with zip-in sleeve</div></td><td>Myntra</td><td>Shows the old Commuter 30, not the 28L people receive</td><td>31% returned</td><td><span class="pill red">Out of date</span></td></tr>
+    <tr><td><b>Dusty Rose sunset reel by Ananya</b><div class="small muted">Partnership ad · warm filter</div></td><td>Meta ads</td><td>Colour looks pink-gold, real bag is browner</td><td>33% returned · colour</td><td><span class="pill amber">Colour risk</span></td></tr>
+    <tr><td><b>Studio catalogue ads</b><div class="small muted">All colours, colour-accurate photos</div></td><td>Meta ads</td><td>Nothing found</td><td>15% returned</td><td><span class="pill green">OK</span></td></tr>
+    <tr><td><b>Commuter listing</b><div class="small muted">2,400 reviews, size picture</div></td><td>Amazon</td><td>Nothing found</td><td>13.5% returned</td><td><span class="pill green">OK</span></td></tr>
+  </table>
+</div>
+<div class="next"><span class="muted small">Start with the biggest one: Riya's video gets the most budget.</span><button class="btn primary" data-go="review">Review Riya's video →</button></div>`,
+
+review: () => `
+<h1>Review: "What's in my bag" by Riya</h1>
+<p class="lead">This is Breltz's best ad on Meta (5.0x ROAS) and the one being scaled hardest. People love it. It also sets the wrong idea of how big the bag is.</p>
+<div class="grid g3">
+<div>
+  <div class="finding">
+    <div class="t"><span class="pill red">Size looks bigger than real</span><span class="conf">Confidence: medium · needs a person to confirm</span></div>
+    <p>Riya is petite and the phone is held wide, close to the bag. The laptop she packs looks like a 13-inch MacBook Air. The Commuter 28L is built for 15.6-inch laptops, which take much more room.</p>
+    <div class="ev"><b>Why we think so:</b> laptop width in frame vs bag width; creator height from her profile; Sneha on the call: <q>It was a small laptop I think, like a 13-inch Air.</q></div>
+  </div>
+  <div class="finding">
+    <div class="t"><span class="pill amber">Shows more inside than a 15.6" laptop allows</span><span class="conf">Confidence: medium</span></div>
+    <p>Laptop + lunch box + water bottle + jacket in one go. With a 15.6-inch laptop, the jacket probably won't fit. Product team should confirm.</p>
+  </div>
+  <div class="finding">
+    <div class="t"><span class="pill red">Customers say it directly</span><span class="conf">Confidence: high · from support tickets</span></div>
+    <p>23 Freshdesk tickets in the last 60 days mention the video for Commuter orders with code <span class="kbd">RIYA15</span>.</p>
+    <div class="ev"><q>I saw the girl put her laptop and lunch box and everything, mine doesn't fit like that.</q><br><q>It looked bigger in the video.</q></div>
+  </div>
+  <div class="finding">
+    <div class="t"><span class="pill green">What's working, keep it</span></div>
+    <p>The "what's in my bag for office" hook, the natural phone look and the comments. We don't want to kill this ad. We want it to promise the right bag.</p>
+  </div>
+</div>
+<div>
+  <div class="card" style="text-align:center">
+    <div class="phone">
+      <svg viewBox="0 0 224 404" width="224" height="404">
+        <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9e2d6"/><stop offset="1" stop-color="#cbbfae"/></linearGradient></defs>
+        <rect width="224" height="404" fill="url(#sky)"/>
+        <rect x="0" y="300" width="224" height="104" fill="#a89580"/>
+        <circle cx="70" cy="110" r="22" fill="#6b4a3a"/>
+        <rect x="52" y="132" width="36" height="90" rx="14" fill="#d9725b"/>
+        <rect x="104" y="150" width="96" height="140" rx="22" fill="#26292e"/>
+        <rect x="114" y="168" width="76" height="40" rx="10" fill="#33373d"/>
+        <rect x="126" y="222" width="52" height="40" rx="5" fill="#c9ccd1" stroke="#9aa0a6"/>
+        <text x="152" y="246" font-size="9" text-anchor="middle" fill="#555">13" laptop</text>
+        <rect x="10" y="20" width="140" height="22" rx="11" fill="rgba(0,0,0,.45)"/>
+        <text x="22" y="35" font-size="11" fill="#fff">what's in my bag ✦ office</text>
+        <text x="12" y="388" font-size="10" fill="#fff">@riya · Paid partnership with breltz</text>
+      </svg>
+    </div>
+    <p class="small muted" style="margin:10px 0 0">Mock frame of the creative</p>
+  </div>
+  <div class="card">
+    <h3>This ad, last 30 days</h3>
+    <table class="small">
+      <tr><td>Meta ROAS (on order day)</td><td><b>5.0x</b></td></tr>
+      <tr><td>Orders</td><td>1,180</td></tr>
+      <tr><td>Returned after delivery</td><td><b style="color:var(--red)">34%</b> (site average 21.5%)</td></tr>
+      <tr><td>Returned bags unused (grade A)</td><td>81%</td></tr>
+    </table>
+  </div>
+</div>
+</div>
+<div class="next"><button class="btn" data-go="home">← Back</button><button class="btn primary" data-go="fix">Fix this creative →</button></div>`,
+
+fix: () => {
+  const items = [
+    ['copy','Add on-screen text: "Fits laptops up to 15.6 inches"','Plain, true and still clear. Replaces the agency\'s "up to 16-inch" line across all Commuter ads.'],
+    ['laptop','Re-shoot one shot with a real 15.6-inch laptop going in','Use the hero shot from the same angle so the hook stays the same.'],
+    ['scale','Add a 3-second size shot on an average-height person','Same idea as Amazon\'s size picture. This is the one thing Amazon has that the website and ads don\'t.'],
+    ['contents','Show only what really fits with a 15.6-inch laptop','Laptop + bottle + lunch box. Drop the jacket unless the product team confirms it fits.'],
+  ];
+  const done = items.filter(i=>S.fixes[i[0]]).length;
+  const risk = [['High','var(--red)',92],['High','var(--red)',75],['Medium','var(--amber)',55],['Low','var(--green)',30],['Low','var(--green)',18]][done];
+  return `
+<h1>Fix it: keep the hook, fix the promise</h1>
+<p class="lead">TruthLoop suggests changes. A person ticks what to do. The goal isn't a less exciting ad, it's an ad where the bag in the video is the bag that arrives.</p>
+<div class="grid g3">
+<div>
+  ${items.map(i=>`<label class="check ${S.fixes[i[0]]?'done':''}"><input type="checkbox" data-fix="${i[0]}" ${S.fixes[i[0]]?'checked':''}><span><b>${i[1]}</b><div class="small muted">${i[2]}</div></span></label>`).join('')}
+  <div class="card" style="margin-top:12px">
+    <h3>Brief for the agency</h3>
+    <p class="small muted" style="margin-top:-6px">Breltz approves creatives on a WhatsApp group, so the brief is ready to paste there.</p>
+    <div class="msg">Hi team, small re-cut needed on Riya's "what's in my bag" Commuter video before we scale it further:
+${items.filter(i=>S.fixes[i[0]]).map(i=>'• '+i[1]).join('\n') || '• (tick the changes on the left)'}
+Hook, music and Riya's voice stay the same. Product spec: Commuter 28L, fits up to 15.6-inch laptops.</div>
+    <div class="row" style="margin-top:10px"><button class="btn" id="sendAgency" ${done?'':'disabled'}>${S.agency?'Copied ✓':'Copy brief'}</button><span class="small muted">${S.agency?'Paste it in the agency group.':''}</span></div>
+  </div>
+</div>
+<div>
+  <div class="card">
+    <h3>Expectation risk</h3>
+    <div style="font-size:26px;font-weight:700;color:${risk[1]}">${risk[0]}</div>
+    <div class="meter"><i style="width:${risk[2]}%;background:${risk[1]}"></i></div>
+    <p class="small muted">How likely the creative is to make people expect a different bag. Goes down as you fix the issues found in the review.</p>
+    <table class="small" style="margin-top:6px">
+      <tr><td>Claim matches spec</td><td>${S.fixes.copy?'<span class="pill green">Yes</span>':'<span class="pill red">No</span>'}</td></tr>
+      <tr><td>Real laptop size shown</td><td>${S.fixes.laptop?'<span class="pill green">Yes</span>':'<span class="pill red">No</span>'}</td></tr>
+      <tr><td>Size reference shown</td><td>${S.fixes.scale?'<span class="pill green">Yes</span>':'<span class="pill amber">Missing</span>'}</td></tr>
+      <tr><td>Contents realistic</td><td>${S.fixes.contents?'<span class="pill green">Yes</span>':'<span class="pill amber">Check</span>'}</td></tr>
+    </table>
+  </div>
+  <div class="card small muted">The fixed version doesn't replace the original right away. In step 5 we test it against the original on <b>money kept</b>, not just orders.</div>
+</div>
+</div>
+<div class="next"><button class="btn" data-go="review">← Back</button><button class="btn primary" data-go="learn">See what returns tell us →</button></div>`;},
+
+learn: () => {
+  const rows = [
+    ['Riya · "What\'s in my bag"','Commuter 28L',5.0,34,'Smaller than in the video',2.9],
+    ['Agency carousel · "Fits up to 16-inch"','Commuter 28L',4.4,31,'Laptop doesn\'t fit',2.7],
+    ['Ananya · Dusty Rose sunset reel','Commuter 28L',3.6,33,'Colour looks different',2.1],
+    ['Studio catalogue ads','All',2.9,15,'Mixed / other',2.3],
+    ['Voyager 40L launch video','Voyager 40L',2.4,24,'Smaller than expected',1.7],
+  ];
+  const max = 5.2;
+  return `
+<h1>Learn: what Meta sees vs money kept</h1>
+<p class="lead">Meta counts a sale the moment someone orders. It never hears about returns. TruthLoop joins every order to what happened after delivery, so each ad gets two numbers: ROAS on order day, and ROAS after returns (money kept per ₹1 spent).</p>
+<div class="flip"><b>The ranking changes.</b> On Meta, Ananya's reel (3.6x) beats the studio catalogue ads (2.9x). After returns, the catalogue ads keep more money (2.3x vs 2.1x). Scaling by Meta's number puts more money into the ads that bring bags back.</div>
+<div class="card">
+<table>
+<tr><th>Creative</th><th>Product</th><th>Meta ROAS</th><th>Returned</th><th>Top reason (from tickets + return form)</th><th>ROAS after returns</th></tr>
+${rows.map(r=>`<tr><td><b>${r[0]}</b></td><td class="small">${r[1]}</td>
+<td><span class="bar" style="width:${r[2]/max*90}px;background:#c8d3ee"></span> ${r[2].toFixed(1)}x</td>
+<td><span class="pill ${r[3]>=30?'red':r[3]>=20?'amber':'green'}">${r[3]}%</span></td>
+<td class="small">${r[4]}</td>
+<td><span class="bar" style="width:${r[5]/max*90}px;background:var(--blue)"></span> <b>${r[5].toFixed(1)}x</b></td></tr>`).join('')}
+</table>
+<p class="note">ROAS after returns = (order value of bags kept − reverse pickup ₹140-180 − loss on bags sold as seconds) ÷ ad spend. Sample numbers for the prototype.</p>
+</div>
+<div class="grid g2">
+<div class="card">
+  <h3>How an order is linked to an ad</h3>
+  <table class="small">
+    <tr><td><b>Creator code</b> (RIYA15, ANANYA15)</td><td>Exact match for influencer ads</td></tr>
+    <tr><td><b>UTM tag</b> in Shopify</td><td>~40% of orders today</td></tr>
+    <tr><td><b>Order ID</b> in Farhan's returns sheet</td><td>Joins the order to the return and its QC grade</td></tr>
+    <tr><td><b>Freshdesk tickets + call notes</b></td><td>Matched by order ID or phone, sorted into clear reasons</td></tr>
+    <tr><td><b>Post-purchase survey</b></td><td>Fills gaps (60% answer)</td></tr>
+  </table>
+  <p class="note">All of this is data Breltz already offered for a pilot. Linked in this sample: 71% of returns.</p>
+</div>
+<div class="card">
+  <h3>Who returns</h3>
+  <table class="small">
+    <tr><td>First-time buyers from ads</td><td><span class="pill red">27%</span></td></tr>
+    <tr><td>Repeat buyers (WhatsApp)</td><td><span class="pill green">6%</span></td></tr>
+    <tr><td>Bought 2 colours of the same bag in a sale</td><td><span class="pill amber">1 of 2 returned in 64%</span></td></tr>
+  </table>
+  <p class="note">The last row is the "order two, return one" habit since returns became free. Worth testing free exchange instead of free return.</p>
+</div>
+</div>
+<div class="next"><button class="btn" data-go="fix">← Back</button><button class="btn primary" data-go="decide">What should we do? →</button></div>`;},
+
+decide: () => `
+<h1>Decide</h1>
+<p class="lead">Instead of a chart that says "returns went up", TruthLoop gives one recommendation with its reasons. A person approves it.</p>
+<div class="grid g3">
+<div class="card" style="border-color:#c9d7fb">
+  <span class="pill blue">Recommendation</span>
+  <h2 style="margin:10px 0 6px;font-size:19px">Revise Riya's video. Don't scale it, don't kill it.</h2>
+  <p class="muted" style="margin-top:0">It brings the most orders, but a third come back, mostly because the bag is smaller than it looked. After returns it's 2.9x: still above the 1.8x kill line, but below the 3x line Sneha uses to scale.</p>
+  <ol style="padding-left:18px;margin:0 0 12px">
+    <li>Hold its budget where it is this week (no more scaling).</li>
+    <li>Run the fixed version against the original, 50/50, for 14 days.</li>
+    <li>Judge the winner on <b>ROAS after returns</b>, not Meta ROAS.</li>
+    <li>If the fixed version wins, move the budget to it and apply the same fixes to the 16-inch carousel.</li>
+  </ol>
+  <div class="row">
+    ${S.decided ? '<span class="pill green" style="font-size:13px;padding:6px 12px">✓ Test scheduled · approved by Sneha · results on 14 Dec</span>' : '<button class="btn primary" id="approve">Approve test</button><button class="btn" id="editRec">Edit plan</button><button class="btn" id="dismiss">Dismiss</button>'}
+  </div>
+</div>
+<div>
+  <div class="card">
+    <h3>What we expect (rough)</h3>
+    <table class="small">
+      <tr><td>Return rate on this ad</td><td>34% → ~22%</td></tr>
+      <tr><td>ROAS after returns</td><td>2.9x → ~3.5x</td></tr>
+      <tr><td>Orders</td><td>may dip a little</td></tr>
+    </table>
+    <p class="note">Low-confidence estimate. The test tells us the real number.</p>
+  </div>
+  <div class="card">
+    <h3>Also tell Meta about returns</h3>
+    <p class="small muted" style="margin-top:-4px">Send refund events back to Meta so its own algorithm stops favouring ads that bring returns.</p>
+    <label class="row" style="cursor:pointer"><input type="checkbox" id="refunds" ${S.refunds?'checked':''}> <span>${S.refunds?'<b>On</b> · refunds will be sent daily':'Off today'}</span></label>
+  </div>
+</div>
+</div>
+<div class="next"><button class="btn" data-go="learn">← Back</button><button class="btn primary" data-go="listings">Same check on listings →</button></div>`,
+
+listings: () => `
+<h1>Listings check</h1>
+<p class="lead">Ads aren't the only promises. The same check runs on every product page. Same bag, very different return rates.</p>
+<div class="card">
+<table>
+<tr><th>Channel</th><th>What the page promises</th><th>Real product</th><th>Returned</th><th>Fix</th></tr>
+<tr><td><b>Myntra</b></td><td>Title says <b>"30 L"</b>. Photos show a <b>zip-in laptop sleeve</b>.</td><td>Commuter 28L, built-in padded compartment (since February)</td><td><span class="pill red">31%</span></td>
+<td>${S.ticket?'<span class="pill green">Ticket drafted ✓</span>':'<button class="btn" id="ticketBtn">Draft Myntra catalogue ticket</button>'}</td></tr>
+<tr><td><b>Website</b></td><td>Size only in cm, inside the "Specifications" tab. PDF size guide.</td><td>Correct, but hard to picture</td><td><span class="pill amber">21.5%</span></td><td>Add a size picture (person + 15.6" laptop) near the price</td></tr>
+<tr><td><b>Amazon</b></td><td>Size picture with a person, 2,400 reviews, customer photos</td><td>Matches</td><td><span class="pill green">13.5%</span></td><td>Nothing. Use as the model for the others</td></tr>
+</table>
+</div>
+<div class="card ${S.ticket?'':'hide'}">
+  <h3>Ticket for Myntra's category team</h3>
+  <div class="msg">Subject: Update Breltz Commuter listing (old images and capacity)
+Style: Breltz Commuter laptop backpack
+Please replace all images with the attached Commuter 28L set (built-in padded laptop compartment, no zip-in sleeve) and change the title capacity from 30 L to 28 L. Laptop fit: up to 15.6 inches.</div>
+</div>
+<div class="card small muted">Pooja found the Myntra problem by chance while checking a complaint. TruthLoop checks every listing weekly against the product sheet, so this gets caught the day it goes wrong.</div>
+<div class="next"><button class="btn" data-go="decide">← Back</button><button class="btn primary" data-go="returnflow">The customer side →</button></div>`,
+
+returnflow: () => {
+  const reasons = [
+    ['fit','My laptop doesn\'t fit'],['small','It\'s smaller than I expected'],['colour','Colour looks different from the photos'],
+    ['two','I ordered more than one to choose'],['damaged','It arrived damaged'],['wrong','I got the wrong item'],['other','Something else']
+  ];
+  const help = {
+    fit:`<div class="card" style="margin:8px 0 0;padding:12px"><b>Quick check before you send it back</b><p class="small" style="margin:6px 0">The Commuter has a <b>built-in padded laptop compartment</b>. 15.6-inch laptops fit there, not in the main section.</p><div class="row small"><span class="pill blue">▶ 20-second video</span></div><p class="small" style="margin:8px 0 4px">Still doesn't fit? Swap for a bigger bag, like the <b>Voyager 40L</b>, at no cost.</p><div class="row"><button class="btn primary" style="padding:6px 10px">Exchange</button><button class="btn" style="padding:6px 10px">Continue return</button></div></div>`,
+    small:`<div class="card" style="margin:8px 0 0;padding:12px"><p class="small" style="margin:0 0 6px">Sorry about that. Where did you see the bag before buying?</p><div class="row small"><span class="pill grey">Instagram video</span><span class="pill grey">Website photos</span><span class="pill grey">Myntra</span><span class="pill grey">A friend</span></div><p class="small muted" style="margin:8px 0 0">This tells us which ad or page made it look bigger.</p></div>`,
+    colour:`<div class="card" style="margin:8px 0 0;padding:12px"><p class="small" style="margin:0">Want to see it in daylight first? <span class="pill blue">See real photos</span> Or swap for another colour at no cost.</p></div>`,
+    two:`<div class="card" style="margin:8px 0 0;padding:12px"><p class="small" style="margin:0">No problem. Pickup for one bag is booked with your next delivery window.</p></div>`
+  };
+  return `
+<h1>Return request: the customer's view</h1>
+<p class="lead">Today's dropdown gets "Didn't like the product" more than half the time, which tells nobody anything. This version asks the real question, tries to save the return when it's a misunderstanding (Pooja's laptop compartment example), and sends the answer back to TruthLoop with the order ID.</p>
+<div class="grid g2">
+<div class="card" style="max-width:420px">
+  <div class="small muted">Order #BR-48213 · Commuter 28L Sage Green</div>
+  <h3 style="margin:6px 0 12px">Why are you returning it?</h3>
+  ${reasons.map(r=>`<button class="reason ${S.reason===r[0]?'on':''}" data-reason="${r[0]}">${r[1]}</button>${S.reason===r[0]&&help[r[0]]?help[r[0]]:''}`).join('')}
+</div>
+<div>
+  <div class="card">
+    <h3>What TruthLoop receives</h3>
+    <table class="small">
+      <tr><td>Order</td><td>#BR-48213</td></tr>
+      <tr><td>Bought through</td><td>Code RIYA15 · Meta</td></tr>
+      <tr><td>Reason</td><td>${S.reason ? reasons.find(r=>r[0]===S.reason)[1] : '<span class="muted">waiting for answer</span>'}</td></tr>
+      <tr><td>Saved?</td><td>${S.reason==='fit'?'Offered compartment tip + free exchange':S.reason==='colour'?'Offered colour swap':'-'}</td></tr>
+    </table>
+    <p class="note">This is how the "Returned" and "Top reason" columns in step 4 get filled, instead of four tabs and a gut feeling.</p>
+  </div>
+  <div class="card">
+    <h3>Back to the start</h3>
+    <p class="small muted" style="margin-top:-4px">Reasons flow into the next promise check, so the next ad is checked against what customers actually complained about.</p>
+    <button class="btn primary" data-go="home">↻ Back to Promise check</button>
+  </div>
+</div>
+</div>
+<div class="footer">Prototype by Madhubala Esakkipandi for the Hawky.ai PM / FDE assignment. Breltz is fictional. All figures are sample data built from the discovery call. Nothing here is connected to real Shopify, Meta or Freshdesk accounts.</div>`;}
+};
+
+const app = document.getElementById('app');
+function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),1800);}
+function render(){
+  const k = (location.hash||'#home').slice(1);
+  const key = screens[k] ? k : 'home';
+  app.innerHTML = screens[key]();
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on', b.dataset.go===key));
+  window.scrollTo(0,0);
+}
+document.addEventListener('click', e=>{
+  const go = e.target.closest('[data-go]'); if (go){ location.hash = go.dataset.go; return; }
+  const r = e.target.closest('[data-reason]'); if (r){ S.reason = r.dataset.reason; render(); return; }
+  if (e.target.id==='approve'){ S.decided=true; render(); toast('Test created. Sneha gets results on 14 Dec.'); }
+  if (e.target.id==='editRec'){ toast('In the real product you could change the split, length or budget here.'); }
+  if (e.target.id==='dismiss'){ toast('Dismissed. TruthLoop will ask why, so it learns.'); }
+  if (e.target.id==='ticketBtn'){ S.ticket=true; render(); }
+  if (e.target.id==='sendAgency'){ S.agency=true; try{navigator.clipboard.writeText(document.querySelector('.msg').innerText)}catch(_){}; render(); toast('Brief copied'); }
+});
+document.addEventListener('change', e=>{
+  if (e.target.dataset.fix){ S.fixes[e.target.dataset.fix]=e.target.checked; const y=window.scrollY; render(); window.scrollTo(0,y); }
+  if (e.target.id==='refunds'){ S.refunds=e.target.checked; render(); }
+});
+window.addEventListener('hashchange', render);
+render();
+</script>
+</body>
+</html>
